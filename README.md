@@ -107,24 +107,21 @@ Ridge с категориями подобрана по десяти фолда�
 
 Ограничения: приложение не показывает интервал неопределённости, не проверяет правдоподобие всех сочетаний характеристик и работает с историческими ценами. Возможные отрицательные прогнозы линейной модели помечаются предупреждением. Следующим шагом я бы добавил проверку сочетаний полей, групповые метрики по ценовым сегментам и оценку неопределённости на отдельной валидационной выборке.
 
-## Как запустить
+## Как запустить локально
 
-Для запуска используйте Python 3.11 и зависимости из `requirements.txt`: модель содержит функции предобработки, сохранённые вместе с ней.
+Откройте терминал в папке проекта. Используйте Python 3.11:
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Для повторения расчётов откройте `homework_solution.ipynb` в Jupyter и выполните все ячейки сверху вниз из папки проекта. После обучения артефакты будут перезаписаны.
+Для повторения расчётов откройте `homework_solution.ipynb` в Jupyter и выполните все ячейки сверху вниз из папки проекта. Ноутбук заново обучит и сохранит модель.
 
-## Как опубликовать
+## Ссылки
 
-1. Репозиторий проекта: [belleon/ai-hse-hw1_ml](https://github.com/belleon/ai-hse-hw1_ml). Данные и pickle находятся рядом с кодом.
-2. Открыть Streamlit Community Cloud, подключить GitHub и выбрать репозиторий.
-3. Указать ветку `main`, основной файл `app.py` и Python 3.11 в Advanced settings. В Community Cloud доступны версии Python с действующей поддержкой безопасности: [инструкция Streamlit](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
-4. После развёртывания проверить расчёт цены и вкладки приложения. Текущая публикация доступна по ссылке в начале README.
-
-Источники данных: учебные `cars_train.csv` и `cars_test.csv` из [репозитория курса](https://github.com/Murcha1990/MLDS_ML_2022/tree/main/Hometasks/HT1). Данные сохранены локально без изменения исходных файлов.
+- [Репозиторий проекта](https://github.com/belleon/ai-hse-hw1_ml)
+- [Работающее Streamlit-приложение](https://ai-hse-hw1ml-qglar6rbbkrssdtpk5uuwy.streamlit.app/)
+- [Источник учебных данных](https://github.com/Murcha1990/MLDS_ML_2022/tree/main/Hometasks/HT1): `cars_train.csv` и `cars_test.csv`. Исходные CSV сохранены без изменений.
