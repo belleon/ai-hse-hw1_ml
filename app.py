@@ -5,12 +5,11 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
-from preprocessing import RAW_FEATURES
 
 BASE = Path(__file__).resolve().parent
 st.set_page_config(page_title='Цена автомобиля', layout='wide')
 st.title('Сколько может стоить автомобиль')
-st.caption('Учебная модель по историческим объявлениям. Цены указаны в индийских рупиях (INR).')
+st.caption('Учебная модель по историческим объявлениям. Цены приведены в единицах исходного датасета.')
 
 @st.cache_resource
 def load_model():
@@ -22,6 +21,7 @@ def load_data():
     return pd.read_csv(BASE / 'data/cars_train.csv')
 
 bundle = load_model()
+RAW_FEATURES = bundle['raw_features']
 data = load_data()
 predict_tab, eda_tab, weight_tab = st.tabs(['Прогноз', 'Данные', 'Коэффициенты'])
 with predict_tab:
@@ -41,7 +41,7 @@ with predict_tab:
                     if not np.isfinite(pred).all():
                         raise ValueError('Получены некорректные прогнозы. Проверьте числа в CSV.')
                     out = frame.copy()
-                    out['predicted_price_INR'] = pred.round(0)
+                    out['predicted_price'] = pred.round(0)
                     st.dataframe(out, width='stretch')
                     if (pred < 0).any():
                         st.warning('Для части машин линейная модель дала отрицательную цену. Такие прогнозы нельзя использовать как оценку стоимости.')
@@ -77,7 +77,7 @@ with predict_tab:
                 if price < 0:
                     st.warning('Модель дала отрицательную цену. Для этого сочетания признаков оценка непригодна.')
                 else:
-                    st.metric('Оценка стоимости, INR', f'{price:,.0f}')
+                    st.metric('Оценка стоимости, ед.', f'{price:,.0f}')
                     st.caption('Это точечный прогноз, а не гарантированная цена сделки. Современный рынок может заметно отличаться от учебных данных.')
             except Exception as exc:
                 st.error(f'Не удалось рассчитать цену: {exc}')
@@ -87,12 +87,12 @@ with eda_tab:
     with a:
         fig, ax = plt.subplots(figsize=(6, 4))
         ax.hist(data.selling_price, bins=60)
-        ax.set(xlabel='Цена, INR', ylabel='Число объявлений', title='Распределение цен')
+        ax.set(xlabel='Цена, ед.', ylabel='Число объявлений', title='Распределение цен')
         st.pyplot(fig); plt.close(fig)
     with b:
         fig, ax = plt.subplots(figsize=(6, 4))
         ax.scatter(data.year, data.selling_price, s=6, alpha=.25)
-        ax.set(xlabel='Год выпуска', ylabel='Цена, INR', title='Цена и год выпуска', yscale='log')
+        ax.set(xlabel='Год выпуска', ylabel='Цена, ед.', title='Цена и год выпуска', yscale='log')
         st.pyplot(fig); plt.close(fig)
     missing = data.isna().sum().sort_values(ascending=False)
     st.bar_chart(missing[missing > 0])
